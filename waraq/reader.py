@@ -2,6 +2,7 @@ import base64
 import io
 import json
 import math
+import os
 import re
 import socket
 import subprocess
@@ -237,7 +238,8 @@ class Reader:
         stream = open(self.log, "ab") if self.log else subprocess.DEVNULL
         try:
             self.process = subprocess.Popen(self.command + ["--port", str(self.port)], stdin=subprocess.DEVNULL,
-                                            stdout=stream, stderr=subprocess.STDOUT)
+                                            stdout=stream, stderr=subprocess.STDOUT,
+                                            env={"LLAMA_ARG_CACHE_RAM": "0", **os.environ})
         finally:
             if self.log:
                 stream.close()
