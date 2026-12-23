@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waraq"
+version = "0.1.0"
+description = "Open Urdu Nastaliq OCR for newspapers and printed books"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.10"
+dependencies = [
+    "huggingface_hub>=0.30",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "pillow>=10.0",
+    "rapidfuzz>=3.0",
+    "requests>=2.31",
+]
+
+[project.scripts]
+waraq = "waraq.cli:main"
+waraq-score = "waraq.score:main"
+
+[project.urls]
+Model = "https://huggingface.co/Hami23/waraq-urdu-ocr"
+
+[tool.setuptools]
+packages = ["waraq"]
